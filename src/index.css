@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    scroll-behavior: smooth;
+    @apply bg-background text-on-background min-h-screen relative overflow-x-hidden font-body-lg text-body-md;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-ligatures: none;
+  }
+
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgba(0, 53, 197, 0.15);
+  }
+}
+
+/* ── Keyframe Animations ──────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50%       { transform: scale(1.15); opacity: 1; box-shadow: 0 0 20px rgba(0, 53, 197, 0.35); }
+}
+
+@keyframes drawBar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ── Animation Utilities ──────────────────────────────── */
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Scroll Reveal ───────────────────────────────────── */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Material Symbols ────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              font-variation-settings 0.3s ease;
+}
+
+.icon-fill {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* ── Tilt Cards ──────────────────────────────────────── */
+.tilt-card {
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.5s ease;
+}
+
+.tilt-card:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 10;
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.12);
+}
+
+.tilt-card-left  { transform: rotate(-2.5deg); }
+.tilt-card-right { transform: rotate(2.5deg);  }
+
+/* ── Sticky Card ─────────────────────────────────────── */
+.sticky-card {
+  position: sticky;
+  top: 10vh;
+}
+
+/* ── Scroll Indicator ────────────────────────────────── */
+.scroll-indicator {
+  position: fixed;
+  right: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 200px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.12), transparent);
+  z-index: 50;
+}
+
+.scroll-dot {
+  position: absolute;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  background-color: #1c1b1b;
+  border-radius: 50%;
+  top: 0;
+  transition: top 0.25s ease;
+  box-shadow: 0 0 6px rgba(0, 53, 197, 0.3);
+}
+
+/* ── Nav hover labels ────────────────────────────────── */
+.nav-label {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Section dividers ────────────────────────────────── */
+section {
+  position: relative;
+}
+
+/* ── Premium button hover lift ───────────────────────── */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Glass card effect ───────────────────────────────── */
+.glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}

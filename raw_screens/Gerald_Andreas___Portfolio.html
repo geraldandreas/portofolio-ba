@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gerald Christopher Andreas - Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#45474b",
+                        "secondary": "#a33800",
+                        "on-background": "#1c1b1b",
+                        "surface-container": "#f0eded",
+                        "on-secondary-container": "#fffbff",
+                        "outline-variant": "#c4c5da",
+                        "secondary-fixed": "#ffdbce",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#d4d9ff",
+                        "on-tertiary-container": "#dbdbe1",
+                        "on-tertiary-fixed": "#1a1c20",
+                        "surface-dim": "#dcd9d9",
+                        "surface-variant": "#e5e2e1",
+                        "inverse-primary": "#b9c3ff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "inverse-surface": "#313030",
+                        "outline": "#747688",
+                        "primary": "#0035c5",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-surface": "#1c1b1b",
+                        "tertiary-container": "#5f6065",
+                        "on-surface-variant": "#434657",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#0047ff",
+                        "tertiary-fixed": "#e2e2e8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "on-secondary-fixed-variant": "#802a00",
+                        "tertiary-fixed-dim": "#c6c6cc",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "tertiary": "#47484d",
+                        "on-secondary-fixed": "#370e00",
+                        "secondary-container": "#cd4800",
+                        "on-primary-fixed": "#001257",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#0033c0",
+                        "surface-tint": "#0046fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-page": "5vw",
+                        "gutter": "24px",
+                        "section-gap": "160px",
+                        "stack-overlap": "-40px"
+                    },
+                    "fontFamily": {
+                        "section-title-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "metadata": ["Inter"],
+                        "hero-display": ["Plus Jakarta Sans"],
+                        "section-title": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "hero-display-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "section-title-mobile": ["40px", { "lineHeight": "120%", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "metadata": ["12px", { "lineHeight": "100%", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "hero-display": ["120px", { "lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "section-title": ["64px", { "lineHeight": "120%", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "hero-display-mobile": ["56px", { "lineHeight": "110%", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        .tilt-card { transition: transform 0.3s ease; }
+        .tilt-card:hover { transform: rotate(0deg) scale(1.02); z-index: 10; }
+        .tilt-card-left { transform: rotate(-2deg); }
+        .tilt-card-right { transform: rotate(2deg); }
+        
+        .sticky-card { position: sticky; top: 10vh; }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed; right: 5vw; top: 50%; transform: translateY(-50%);
+            height: 200px; width: 1px; background-color: #dcd9d9; z-index: 50;
+        }
+        .scroll-dot {
+            position: absolute; left: -4px; width: 9px; height: 9px;
+            background-color: #1c1b1b; border-radius: 50%; top: 0;
+            transition: top 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen relative overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-[5vw] py-8 pointer-events-none">
+<div class="pointer-events-auto flex items-center justify-center w-16 h-16 rounded-full border-2 border-primary bg-surface-container-lowest shadow-sm">
+<span class="font-hero-display text-section-title-mobile font-bold text-on-background">GC</span>
+</div>
+<button class="pointer-events-auto bg-on-background text-on-primary px-6 py-3 rounded-full font-metadata uppercase tracking-widest hover:bg-primary transition-colors">
+            Download CV
+        </button>
+</nav>
+<!-- Side Navigation Dock (Desktop) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full flex-col items-center justify-center py-12 z-40 pl-8 pointer-events-none">
+<div class="pointer-events-auto flex flex-col gap-4 bg-surface-container-lowest shadow-sm p-2 rounded-2xl">
+<a class="w-12 h-12 flex items-center justify-center bg-primary text-on-primary rounded-xl transition-all" href="#home">
+<span class="material-symbols-outlined icon-fill" data-icon="home">home</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#services">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#projects">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#skills">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#contact">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</aside>
+<!-- Bottom Contextual Anchors -->
+<div class="fixed bottom-8 left-[5vw] z-40 pointer-events-none">
+<div class="font-hero-display text-body-lg font-black text-on-surface leading-tight">
+            Gerald<br/>Andreas
+        </div>
+<div class="font-metadata text-on-surface-variant mt-1">ID</div>
+</div>
+<div class="hidden md:block fixed bottom-8 right-[5vw] z-40 pointer-events-none text-right">
+<div class="font-body-md text-on-surface-variant" id="location-time">Jakarta, Indonesia 00:00 AM</div>
+</div>
+<!-- Right Scroll Indicator -->
+<div class="hidden xl:block scroll-indicator">
+<div class="scroll-dot" id="scroll-dot"></div>
+</div>
+<main class="w-full">
+<!-- Section 1: Hero -->
+<section class="min-h-screen flex flex-col items-center justify-center px-[5vw] relative z-10 pt-32 pb-20" id="home">
+<div class="max-w-5xl mx-auto text-center space-y-8">
+<h1 class="font-hero-display text-hero-display-mobile md:text-hero-display text-on-background tracking-tight">
+                    I keep systems running, secure, and useful.
+                </h1>
+<div class="flex justify-center gap-8 py-12 opacity-60 grayscale">
+<!-- Client/Tech Logos placeholder -->
+<span class="font-metadata text-on-surface-variant">CISCO</span>
+<span class="font-metadata text-on-surface-variant">LINUX</span>
+<span class="font-metadata text-on-surface-variant">MIKROTIK</span>
+<span class="font-metadata text-on-surface-variant">PYTHON</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                    Gerald Christopher Andreas is a Computer Science student focused on IT support, network infrastructure, software project coordination, quality assurance, and leadership.
+                </p>
+<div class="pt-8">
+<a class="inline-flex items-center gap-3 bg-on-background text-on-primary px-8 py-4 rounded-full font-metadata uppercase tracking-widest hover:bg-primary transition-colors" href="#contact">
+                        Book an intro call
+                        <span class="w-6 h-6 rounded-full bg-surface-container overflow-hidden">
+<img alt="Gerald" class="w-full h-full object-cover" data-alt="A small professional headshot of an IT student looking confident, clean background, modern high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDShjXHaQtm5ME9-gACBgeyxdIAjYW3x6r1eBn9fsMUYv_GLspeWPHAPVdnrdlEUpOebvG7Dh2p3rqRcEITLkeNnD-5NHwbUZXjGi2eoidKQc781sjCBFiWmObtbkkRqRNwzlEdbbnEz_E664JKIQUgbGymUO1xWQp3VNwLOTQe3FlEKNdA0Tk5YaKe0qxwr1EQg5PqMCnb0YBbR_ZJhCl8UD2C86W0crscetHyedX09Yihs0XOCgGe3rPWZSSOHyWqbWQVr2q1alw"/>
+</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Section 2: Services -->
+<section class="min-h-screen px-[5vw] py-section-gap relative z-20" id="services">
+<div class="bg-primary text-on-primary rounded-xl p-12 md:p-24 sticky-card shadow-2xl">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
+<h2 class="font-section-title text-section-title-mobile md:text-section-title font-bold max-w-2xl leading-tight">
+                        Technical work across support, networks, and software quality
+                    </h2>
+<span class="font-metadata text-2xl opacity-60">(01)</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-primary-container text-on-primary-container p-8 rounded-lg aspect-square flex flex-col justify-end">
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="support_agent">support_agent</span>
+<h3 class="font-body-lg font-semibold">IT Support</h3>
+</div>
+<div class="bg-surface-container-lowest text-on-surface p-8 rounded-lg aspect-square flex flex-col justify-end">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary" data-icon="router">router</span>
+<h3 class="font-body-lg font-semibold">Network Infrastructure</h3>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed-variant p-8 rounded-lg aspect-square flex flex-col justify-end">
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="bug_report">bug_report</span>
+<h3 class="font-body-lg font-semibold">Software QA</h3>
+</div>
+<div class="bg-tertiary-container text-on-tertiary p-8 rounded-lg aspect-square flex flex-col justify-end">
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="groups">groups</span>
+<h3 class="font-body-lg font-semibold">Leadership</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3 & 4: Projects & Case Studies (Combined flow) -->
+<section class="min-h-screen bg-on-background px-[5vw] py-section-gap relative z-30 overflow-hidden" id="projects">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-section-title text-section-title-mobile md:text-section-title font-bold text-surface-container-lowest text-center mb-32">
+                    Selected work
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+<!-- Project 1 -->
+<div class="flex flex-col gap-6 tilt-card tilt-card-left mt-0 md:mt-24">
+<div class="bg-surface-container-highest rounded-xl overflow-hidden aspect-[4/5] relative group">
+<div class="absolute top-6 left-6 z-10 bg-on-background text-on-primary px-4 py-2 text-sm font-metadata uppercase rounded-sm flex items-center gap-2">
+<span>RUANG AMAN</span>
+<span class="text-on-surface-variant">WEB APP</span>
+</div>
+<img alt="Ruang Aman App" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist, high-fidelity UI mockup of a mental health and support web application named 'Ruang Aman'. Clean white interfaces with soft blue accents, displayed dynamically on a dark studio background with cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPBfnjHT49puJCBuowwKajH-Knjj6XV5-kl4aSsEGRCP64PCMPLA6rt9nW_L2n2qdJIPMXsc0XsOPtokbnnRfBbZpX_Piuziwi25Oi79Hjvyxx8CiAgn6uVu3EDSv0nw-HBc77x89D2MPyjhfkW8rLiIk3Ngf4pyIpr1JsQoQ8KKdpvw-lDuLkB1L7N3g-D5sW4DcufBIWcDbED_L2WhcIuQeIqdG62OOB8wuwa0Z1hCW5LFKpxsSW5qgzfJqLTarhuXmCfR55Po8"/>
+</div>
+<div class="text-surface-container-lowest">
+<h3 class="font-body-lg text-2xl font-bold mb-2">Ruang Aman Web App</h3>
+<p class="font-body-md text-surface-variant opacity-80">Software QA &amp; Project Coordination</p>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="flex flex-col gap-6 tilt-card tilt-card-right">
+<div class="bg-primary-container rounded-xl overflow-hidden aspect-[4/5] relative group">
+<div class="absolute top-6 left-6 z-10 bg-on-background text-on-primary px-4 py-2 text-sm font-metadata uppercase rounded-sm flex items-center gap-2">
+<span>INFRASTRUCTURE</span>
+<span class="text-on-surface-variant">DESIGN</span>
+</div>
+<img alt="Network Design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 mix-blend-luminosity" data-alt="A sophisticated, technical visualization of a corporate network topology. Glowing connection lines, server racks, and router icons arranged in a clean, modern blueprint style on a deep navy blue background. High tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5I5Y6fKxdgQ4gO2pGIV0z2oVNY3mys-Lfo7NB-pZMU8hy9nKNHQbsVUx6c1icxZWwd9gw4hgz2vGZmunqeI6ukuo-6Fv3wMnt1pOCiBDJ5xkOvxU8LYes3GK8o8FwloTWH_BdV4JagFYnxrl0ECiV7-0PLI-PRfvOspngOrN6PF6Ojz6nqQNsoQSXJLO1b6DkzJZmMcYBjYhNNVJ1Ml6bqVjjvONdbIVvLoC3w3zp-FcSlcaRcYoWUhq2xI87hFiAOTOIaW7-zhY"/>
+</div>
+<div class="text-surface-container-lowest">
+<h3 class="font-body-lg text-2xl font-bold mb-2">Enterprise Network Design</h3>
+<p class="font-body-md text-surface-variant opacity-80">Architecture &amp; Implementation</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Experience Timeline -->
+<section class="min-h-screen px-[5vw] py-section-gap bg-surface-container-low relative z-20">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-section-title text-section-title-mobile md:text-section-title font-bold text-on-background mb-20">
+                    Experience
+                </h2>
+<div class="space-y-12 border-l-2 border-outline-variant pl-8 relative">
+<div class="relative">
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-primary border-4 border-surface-container-low"></div>
+<div class="font-metadata text-primary tracking-widest mb-2">2023 - PRESENT</div>
+<h3 class="font-body-lg text-2xl font-bold text-on-background mb-1">IT Support Technician Internship</h3>
+<div class="font-body-md text-on-surface-variant mb-4">PT Karlin Mastrindo</div>
+<p class="font-body-md text-on-surface max-w-2xl">
+                            Providing comprehensive technical support, managing local network infrastructure, and ensuring smooth daily operations for enterprise systems.
+                        </p>
+</div>
+<div class="relative opacity-60">
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-outline-variant border-4 border-surface-container-low"></div>
+<div class="font-metadata text-on-surface-variant tracking-widest mb-2">2022 - 2023</div>
+<h3 class="font-body-lg text-2xl font-bold text-on-background mb-1">Software QA Tester</h3>
+<div class="font-body-md text-on-surface-variant mb-4">Freelance / Academic Projects</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 9: Contact & Footer -->
+<footer class="min-h-[819px] bg-surface-container-lowest px-[5vw] pt-32 pb-20 flex flex-col justify-between relative z-10" id="contact">
+<div class="max-w-5xl mx-auto w-full text-center mb-20">
+<h2 class="font-hero-display text-hero-display-mobile md:text-[96px] leading-[100%] font-black text-on-background tracking-tighter mb-12">
+                    Let's build reliable<br/>systems together.
+                </h2>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+<a class="px-8 py-4 bg-primary text-on-primary rounded-full font-body-lg font-semibold hover:bg-primary-container transition-colors w-full sm:w-auto" href="mailto:geraldc.andreas@gmail.com">
+                        geraldc.andreas@gmail.com
+                    </a>
+<a class="px-8 py-4 bg-surface-container-high text-on-background rounded-full font-body-lg font-semibold hover:bg-surface-variant transition-colors w-full sm:w-auto flex items-center justify-center gap-2" href="#">
+                        LinkedIn
+                        <span class="material-symbols-outlined" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+<div class="w-full border-t border-outline-variant pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-on-surface-variant">© 2024 Gerald Christopher Andreas. Tangerang, Indonesia.</p>
+<div class="flex gap-6 font-metadata text-on-surface uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Email</a>
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Simple scroll indicator logic
+        window.addEventListener('scroll', () => {
+            const scrollDot = document.getElementById('scroll-dot');
+            if(scrollDot) {
+                const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+                scrollDot.style.top = `${scrollPercent * 100}%`;
+            }
+        });
+
+        // Time updater
+        function updateTime() {
+            const timeEl = document.getElementById('location-time');
+            if(timeEl) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                timeEl.textContent = `Tangerang, ID ${timeString}`;
+            }
+        }
+        setInterval(updateTime, 60000);
+        updateTime();
+    </script>
+</body></html>

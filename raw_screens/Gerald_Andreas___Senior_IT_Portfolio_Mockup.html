@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gerald Christopher Andreas - Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#45474b",
+                        "secondary": "#a33800",
+                        "on-background": "#1c1b1b",
+                        "surface-container": "#f0eded",
+                        "on-secondary-container": "#fffbff",
+                        "outline-variant": "#c4c5da",
+                        "secondary-fixed": "#ffdbce",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#d4d9ff",
+                        "on-tertiary-container": "#dbdbe1",
+                        "on-tertiary-fixed": "#1a1c20",
+                        "surface-dim": "#dcd9d9",
+                        "surface-variant": "#e5e2e1",
+                        "inverse-primary": "#b9c3ff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "inverse-surface": "#313030",
+                        "outline": "#747688",
+                        "primary": "#0035c5",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-surface": "#1c1b1b",
+                        "tertiary-container": "#5f6065",
+                        "on-surface-variant": "#434657",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#0047ff",
+                        "tertiary-fixed": "#e2e2e8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "on-secondary-fixed-variant": "#802a00",
+                        "tertiary-fixed-dim": "#c6c6cc",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "tertiary": "#47484d",
+                        "on-secondary-fixed": "#370e00",
+                        "secondary-container": "#cd4800",
+                        "on-primary-fixed": "#001257",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-fixed-variant": "#0033c0",
+                        "surface-tint": "#0046fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-page": "5vw",
+                        "gutter": "24px",
+                        "section-gap": "160px",
+                        "stack-overlap": "-40px"
+                    },
+                    "fontFamily": {
+                        "section-title-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "metadata": ["Inter"],
+                        "hero-display": ["Plus Jakarta Sans"],
+                        "section-title": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "hero-display-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "section-title-mobile": ["40px", { "lineHeight": "120%", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "metadata": ["12px", { "lineHeight": "100%", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "hero-display": ["120px", { "lineHeight": "110%", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "section-title": ["64px", { "lineHeight": "120%", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "hero-display-mobile": ["56px", { "lineHeight": "110%", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        .tilt-card { transition: transform 0.3s ease; }
+        .tilt-card:hover { transform: rotate(0deg) scale(1.02); z-index: 10; }
+        .tilt-card-left { transform: rotate(-2deg); }
+        .tilt-card-right { transform: rotate(2deg); }
+        
+        .sticky-card { position: sticky; top: 10vh; }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed; right: 5vw; top: 50%; transform: translateY(-50%);
+            height: 200px; width: 1px; background-color: #dcd9d9; z-index: 50;
+        }
+        .scroll-dot {
+            position: absolute; left: -4px; width: 9px; height: 9px;
+            background-color: #1c1b1b; border-radius: 50%; top: 0;
+            transition: top 0.2s ease;
+        }
+
+        /* Nav hover labels */
+        .nav-item group:hover .nav-label { opacity: 1; transform: translateX(0); }
+        .nav-label { opacity: 0; transform: translateX(-10px); transition: all 0.2s ease; pointer-events: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen relative overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-[5vw] py-8 pointer-events-none">
+<div class="pointer-events-auto relative flex items-center justify-center w-16 h-16 rounded-full bg-surface-container-lowest shadow-sm group">
+<div class="absolute inset-[-4px] rounded-full border border-primary/30 group-hover:inset-[-8px] transition-all duration-300"></div>
+<div class="absolute inset-[-1px] rounded-full border-2 border-primary"></div>
+<span class="font-hero-display text-section-title-mobile font-bold text-on-background relative z-10">GC</span>
+</div>
+<button class="pointer-events-auto bg-on-background text-on-primary px-6 py-3 rounded-full font-metadata uppercase tracking-widest hover:bg-primary transition-colors">
+            Download CV
+        </button>
+</nav>
+<!-- Side Navigation Dock (Desktop) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full flex-col items-center justify-center py-12 z-40 pl-8 pointer-events-none">
+<div class="pointer-events-auto flex flex-col gap-4 bg-surface-container-lowest shadow-sm p-2 rounded-2xl">
+<div class="relative group">
+<a class="w-12 h-12 flex items-center justify-center bg-primary text-on-primary rounded-xl transition-all" href="#home">
+<span class="material-symbols-outlined icon-fill" data-icon="home">home</span>
+</a>
+<span class="nav-label absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-on-background text-on-primary font-metadata px-3 py-1.5 rounded-md whitespace-nowrap">Home</span>
+</div>
+<div class="relative group">
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#capabilities">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</a>
+<span class="nav-label absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-on-background text-on-primary font-metadata px-3 py-1.5 rounded-md whitespace-nowrap">Capabilities</span>
+</div>
+<div class="relative group">
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#projects">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</a>
+<span class="nav-label absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-on-background text-on-primary font-metadata px-3 py-1.5 rounded-md whitespace-nowrap">Projects</span>
+</div>
+<div class="relative group">
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#experience">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+</a>
+<span class="nav-label absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-on-background text-on-primary font-metadata px-3 py-1.5 rounded-md whitespace-nowrap">Experience</span>
+</div>
+<div class="relative group">
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#skills">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</a>
+<span class="nav-label absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-on-background text-on-primary font-metadata px-3 py-1.5 rounded-md whitespace-nowrap">Skills</span>
+</div>
+<div class="relative group">
+<a class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" href="#contact">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+<span class="nav-label absolute left-full ml-4 top-1/2 -translate-y-1/2 bg-on-background text-on-primary font-metadata px-3 py-1.5 rounded-md whitespace-nowrap">Contact</span>
+</div>
+</div>
+</aside>
+<!-- Bottom Contextual Anchors -->
+<div class="fixed bottom-8 left-[5vw] z-40 pointer-events-none">
+<div class="font-hero-display text-body-lg font-black text-on-surface leading-tight">
+            Gerald<br/>Andreas
+        </div>
+<div class="font-metadata text-on-surface-variant mt-1">Open to IT Support / Network / QA Roles</div>
+</div>
+<div class="hidden md:block fixed bottom-8 right-[5vw] z-40 pointer-events-none text-right">
+<div class="font-body-md text-on-surface-variant" id="location-time">Tangerang, Indonesia 00:00 AM</div>
+</div>
+<!-- Right Scroll Indicator -->
+<div class="hidden xl:block scroll-indicator">
+<div class="scroll-dot" id="scroll-dot"></div>
+</div>
+<main class="w-full">
+<!-- Section 1: Hero -->
+<section class="min-h-screen flex flex-col items-center justify-center px-[5vw] relative z-10 pt-32 pb-20" id="home">
+<div class="max-w-5xl mx-auto text-center space-y-8">
+<div class="font-metadata text-primary uppercase tracking-widest bg-primary-container/20 inline-block px-4 py-2 rounded-full mb-4">
+                    Computer Science Student · IT Support · Network Infrastructure · QA
+                </div>
+<h1 class="font-hero-display text-hero-display-mobile md:text-hero-display text-on-background tracking-tight">
+                    I keep systems running, secure, and useful.
+                </h1>
+<div class="flex justify-center gap-8 py-12 opacity-60 grayscale">
+<span class="font-metadata text-on-surface-variant">CISCO</span>
+<span class="font-metadata text-on-surface-variant">LINUX</span>
+<span class="font-metadata text-on-surface-variant">MIKROTIK</span>
+<span class="font-metadata text-on-surface-variant">PYTHON</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto leading-relaxed">
+                    Gerald Christopher Andreas is a Computer Science student focused on IT support, network infrastructure, software project coordination, quality assurance, and leadership. Experienced in hardware inspection, Windows installation, and Scrum-based coordination to ensure seamless operations and robust systems.
+                </p>
+<div class="pt-8 flex flex-col sm:flex-row justify-center items-center gap-6">
+<a class="inline-flex items-center justify-center bg-on-background text-on-primary px-8 py-4 rounded-full font-metadata uppercase tracking-widest hover:bg-primary transition-colors w-full sm:w-auto" href="#">
+                        Download CV
+                    </a>
+<a class="inline-flex items-center justify-center bg-surface-container-high text-on-background px-8 py-4 rounded-full font-metadata uppercase tracking-widest hover:bg-surface-variant transition-colors w-full sm:w-auto" href="#projects">
+                        View Projects
+                    </a>
+<a class="font-metadata uppercase tracking-widest text-on-background hover:text-primary transition-colors border-b border-transparent hover:border-primary pb-1" href="#contact">
+                        Contact Me
+                    </a>
+</div>
+</div>
+</section>
+<!-- Section 2: Services / Capabilities -->
+<section class="min-h-screen px-[5vw] py-section-gap relative z-20" id="capabilities">
+<div class="bg-surface-container-lowest text-on-surface rounded-3xl p-12 md:p-24 sticky-card shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] border border-outline-variant/30">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
+<h2 class="font-section-title text-section-title-mobile md:text-[56px] font-bold max-w-2xl leading-tight text-on-background">
+                        What I Work On
+                    </h2>
+<span class="font-metadata text-2xl text-on-surface-variant opacity-60">(01)</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Tile 1 -->
+<div class="bg-surface-container-low p-10 rounded-2xl flex flex-col gap-6 hover:bg-surface-container transition-colors border border-outline-variant/20">
+<div class="w-16 h-16 rounded-xl bg-primary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<h3 class="font-body-lg text-2xl font-bold mb-3 text-on-background">IT Support</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                                Providing comprehensive technical assistance including hardware inspection, Windows installation, system configuration, and general troubleshooting for end-users.
+                            </p>
+</div>
+</div>
+<!-- Tile 2 -->
+<div class="bg-surface-container-low p-10 rounded-2xl flex flex-col gap-6 hover:bg-surface-container transition-colors border border-outline-variant/20">
+<div class="w-16 h-16 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="router">router</span>
+</div>
+<div>
+<h3 class="font-body-lg text-2xl font-bold mb-3 text-on-background">Network Infrastructure</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                                Designing and implementing robust network topologies. Expertise in Routing, NAT configuration, and managing LAN environments for reliable connectivity.
+                            </p>
+</div>
+</div>
+<!-- Tile 3 -->
+<div class="bg-surface-container-low p-10 rounded-2xl flex flex-col gap-6 hover:bg-surface-container transition-colors border border-outline-variant/20">
+<div class="w-16 h-16 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="security">security</span>
+</div>
+<div>
+<h3 class="font-body-lg text-2xl font-bold mb-3 text-on-background">Network Security</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                                Implementing and managing security protocols using enterprise solutions like Fortinet and FortiGate, ensuring firewall integrity and network protection.
+                            </p>
+</div>
+</div>
+<!-- Tile 4 -->
+<div class="bg-surface-container-low p-10 rounded-2xl flex flex-col gap-6 hover:bg-surface-container transition-colors border border-outline-variant/20">
+<div class="w-16 h-16 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="bug_report">bug_report</span>
+</div>
+<div>
+<h3 class="font-body-lg text-2xl font-bold mb-3 text-on-background">Software QA &amp; Scrum</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                                Executing software validation, functional testing, and participating in Scrum-based coordination, including sprint planning and tracking project milestones.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Showcase (New Section) -->
+<section class="py-20 px-[5vw] relative z-25 bg-surface-container">
+<div class="max-w-7xl mx-auto">
+<div class="bg-inverse-surface rounded-3xl overflow-hidden shadow-2xl relative aspect-[16/9] md:aspect-[21/9] border border-outline-variant/10">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent mix-blend-overlay"></div>
+<div class="absolute top-6 left-6 flex gap-2 z-10">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center p-12">
+<div class="grid grid-cols-3 gap-6 w-full h-full opacity-80">
+<!-- Topology abstract -->
+<div class="bg-on-background/50 rounded-xl border border-outline-variant/20 flex flex-col p-6">
+<div class="font-metadata text-primary-fixed mb-4">TOPOLOGY.MAP</div>
+<div class="flex-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-outline-variant" data-icon="hub">hub</span>
+</div>
+</div>
+<!-- Firewall interface abstract -->
+<div class="bg-on-background/50 rounded-xl border border-outline-variant/20 flex flex-col p-6">
+<div class="font-metadata text-secondary-fixed mb-4">FW_INTERFACE.CONF</div>
+<div class="flex-1 flex flex-col gap-3 justify-center">
+<div class="h-2 w-full bg-outline-variant/30 rounded"></div>
+<div class="h-2 w-3/4 bg-outline-variant/30 rounded"></div>
+<div class="h-2 w-5/6 bg-outline-variant/30 rounded"></div>
+<div class="h-2 w-1/2 bg-outline-variant/30 rounded"></div>
+</div>
+</div>
+<!-- QA Checklist abstract -->
+<div class="bg-on-background/50 rounded-xl border border-outline-variant/20 flex flex-col p-6">
+<div class="font-metadata text-tertiary-fixed mb-4">QA_CHECKLIST.MD</div>
+<div class="flex-1 flex flex-col gap-4 justify-center">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary" data-icon="check_box">check_box</span><div class="h-2 w-1/2 bg-outline-variant/50 rounded"></div></div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary" data-icon="check_box">check_box</span><div class="h-2 w-2/3 bg-outline-variant/50 rounded"></div></div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-outline-variant" data-icon="check_box_outline_blank">check_box_outline_blank</span><div class="h-2 w-1/3 bg-outline-variant/30 rounded"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3 & 4: Projects & Case Studies (Combined flow) -->
+<section class="min-h-screen bg-on-background px-[5vw] py-section-gap relative z-30 overflow-hidden" id="projects">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-section-title text-section-title-mobile md:text-section-title font-bold text-surface-container-lowest text-center mb-32">
+                    Selected work
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+<!-- Project 1 -->
+<div class="flex flex-col gap-6 tilt-card tilt-card-left mt-0 md:mt-24 group">
+<div class="bg-surface-container-highest rounded-xl overflow-hidden aspect-[4/5] relative">
+<div class="absolute top-6 left-6 z-10 bg-on-background text-on-primary px-4 py-2 text-sm font-metadata uppercase rounded-sm flex items-center gap-2">
+<span>RUANG AMAN</span>
+<span class="text-on-surface-variant">WEB APP</span>
+</div>
+<!-- Role summary reveal on hover -->
+<div class="absolute inset-0 bg-on-background/90 z-20 flex flex-col justify-center items-center p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h4 class="font-body-lg text-primary-fixed font-bold mb-4">Project Scope</h4>
+<p class="font-body-md text-surface-variant">Software Quality Assurance, bug tracking, and coordinating development sprints via Scrum methodology.</p>
+</div>
+<img alt="Ruang Aman App" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuQOXhvuPrBM7Q8urHvaXt13xsqW1Inl2oTn5yMuV0vrGdsH1edX2Tlf9giSziN2goGW_YwUIOdf3NQXdqSjMVb5M1oEE7r6CREncP1rbCkUk6HqxpN7MMy1cUcuH1OodKgB6ha56xZfak9a3gcEJIMr6-wCIYSJF8TGoXuQ4o_IbVsyZgGHh-7MJOp7ABp8_zyvWGCW6unAe5d6INa_CfMEwvpFpwBW5i-PmBKkdcm4_1BrP5hhNhZ_nnCBAUUdmnXMP4ou3XERQ"/>
+</div>
+<div class="text-surface-container-lowest">
+<h3 class="font-body-lg text-2xl font-bold mb-2">Ruang Aman Web App</h3>
+<p class="font-body-md text-surface-variant opacity-80">Software QA &amp; Project Coordination</p>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="flex flex-col gap-6 tilt-card tilt-card-right group">
+<div class="bg-primary-container rounded-xl overflow-hidden aspect-[4/5] relative">
+<div class="absolute top-6 left-6 z-10 bg-on-background text-on-primary px-4 py-2 text-sm font-metadata uppercase rounded-sm flex items-center gap-2">
+<span>INFRASTRUCTURE</span>
+<span class="text-on-surface-variant">DESIGN</span>
+</div>
+<!-- Role summary reveal on hover -->
+<div class="absolute inset-0 bg-on-background/90 z-20 flex flex-col justify-center items-center p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h4 class="font-body-lg text-primary-fixed font-bold mb-4">Project Scope</h4>
+<p class="font-body-md text-surface-variant">Designed corporate network topology, implemented secure routing, and configured Fortinet firewalls for enterprise clients.</p>
+</div>
+<img alt="Network Design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRJsIfccaFHj0uD-gMBuJYtMUt15b-xMq7oG4XdQueuIr6gPqjF1W2BTsZKgL3MSk4om1LLcddabY3A4phiT069d61F9a2rFT8twkgN71RHrckPeAPUDvobyJbeQyq0F0FeBGIgcStEdYww0ENwKMtm296DsZLMjLURUDV5pwKPWbcqvDVEoduOBr2xe1VoKN2WjtAVrPgAZl4RaN9NeCnXzHYoW0K1zt0T-N7BUincVMA_wT9zULxj4F81NKX1cMt96-u5czwwNY"/>
+</div>
+<div class="text-surface-container-lowest">
+<h3 class="font-body-lg text-2xl font-bold mb-2">Enterprise Network Design</h3>
+<p class="font-body-md text-surface-variant opacity-80">Architecture &amp; Implementation</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Case Studies (New Section) -->
+<section class="py-32 px-[5vw] bg-surface-container-lowest border-b border-outline-variant/20">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+<div class="order-2 lg:order-1">
+<div class="font-metadata text-primary tracking-widest mb-4 uppercase">Case Study 01</div>
+<h3 class="font-section-title text-4xl md:text-5xl font-bold mb-6 text-on-background">Ruang Aman Web App</h3>
+<p class="font-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                            A comprehensive mental health support platform requiring rigorous functional testing and validation. Coordinated development cycles using Scrum, ensuring timely delivery and high software quality standards.
+                        </p>
+<a class="inline-flex items-center gap-2 text-primary font-metadata uppercase tracking-widest hover:gap-4 transition-all" href="#">
+                            View Case Study <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="order-1 lg:order-2 bg-surface-container rounded-2xl overflow-hidden aspect-[4/3]">
+<img alt="Ruang Aman interface on laptop" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdAM6QxtrMJAGlF4ItFnYbyO3SDb_1W3YQVf42OaW47QvNMhjuYVKNutAxVwqnY0LPM9wlOiA4W1ZXgQDM-Z2CAWpTV7ddvxl2cBFlM8sny_x9kiPzSIYWTXDX2SdRKS8vqhbAFkpljP5S1_bGRJ2EJV-BzFvCfYdy4q3ON27yz6VxG8NEjhveDsAUy7V74Vvg0rK_rkEnHcV1zGlad2vKCw972dvYrxhWYUex3uhBj_pt_XHAPpwvhZbk_q5Hn4pr872WTA6d5vQ"/>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="bg-surface-container rounded-2xl overflow-hidden aspect-[4/3]">
+<img alt="Server rack and network cables" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvoa4aQjZ1gK5sWH6FmQm9v7srswS6cOT6A3B7ToutNsdZVKU-DBXzHk87B7ukaji2wSS0SvqUxgw6eyypqmsOeKxQpdyKJ7-0snVG1LfJF3f_vwVaRNnlYYgJfARNLMblaqJ0mwg-nGQwrgaOxaQL21pdj8VE2lRvUaPaVS-ZIv_vuanxM1VUduxWsK6mtXnEQ-2amGUCJGXoCpslMoTMVOTn-3ur2thsPr3W49UH_JiHGtnYASBetHu_RWOFuSXSvOpgfmC-unI"/>
+</div>
+<div>
+<div class="font-metadata text-primary tracking-widest mb-4 uppercase">Case Study 02</div>
+<h3 class="font-section-title text-4xl md:text-5xl font-bold mb-6 text-on-background">Network Infrastructure Design</h3>
+<p class="font-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                            End-to-end architecture and implementation of a secure enterprise network. Encompassed topology planning, NAT/routing configuration, and robust firewall deployment to safeguard internal systems.
+                        </p>
+<a class="inline-flex items-center gap-2 text-primary font-metadata uppercase tracking-widest hover:gap-4 transition-all" href="#">
+                            View Case Study <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Experience Timeline -->
+<section class="min-h-screen px-[5vw] py-section-gap bg-surface-container-low relative z-20" id="experience">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-section-title text-section-title-mobile md:text-section-title font-bold text-on-background mb-20">
+                    Experience
+                </h2>
+<div class="space-y-12 border-l-2 border-outline-variant pl-8 relative">
+<div class="relative">
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-primary border-4 border-surface-container-low"></div>
+<div class="font-metadata text-primary tracking-widest mb-2">JUL 2025 - PRESENT</div>
+<h3 class="font-body-lg text-2xl font-bold text-on-background mb-1">IT Support Technician Internship</h3>
+<div class="font-body-md text-on-surface-variant mb-4">PT Karlin Mastrindo</div>
+<p class="font-body-md text-on-surface max-w-2xl">
+                            Providing comprehensive technical support, managing local network infrastructure, and ensuring smooth daily operations for enterprise systems. Responsibilities include hardware inspection, Windows installation, and general troubleshooting.
+                        </p>
+</div>
+<div class="relative opacity-60">
+<div class="absolute -left-[41px] top-2 w-5 h-5 rounded-full bg-outline-variant border-4 border-surface-container-low"></div>
+<div class="font-metadata text-on-surface-variant tracking-widest mb-2">2022 - 2023</div>
+<h3 class="font-body-lg text-2xl font-bold text-on-background mb-1">Software QA Tester</h3>
+<div class="font-body-md text-on-surface-variant mb-4">Freelance / Academic Projects</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Leadership & Organization (New Section) -->
+<section class="py-section-gap px-[5vw] bg-surface-container-lowest overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-section-title text-section-title-mobile md:text-5xl font-bold text-on-background">Leadership &amp; Organization</h2>
+<p class="font-body-lg text-on-surface-variant mt-4">Active involvement in academic and institutional communities.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6 relative">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 shadow-sm w-72 transform rotate-[-2deg] hover:rotate-0 hover:scale-105 transition-all z-10">
+<div class="font-metadata text-primary mb-2">ORGANIZATION</div>
+<h4 class="font-body-lg font-bold">BEM Kema FMIPA Unpad</h4>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30 shadow-sm w-72 transform rotate-[1deg] hover:rotate-0 hover:scale-105 transition-all z-20 -ml-10 md:ml-0 mt-10 md:mt-0">
+<div class="font-metadata text-secondary mb-2">EVENT</div>
+<h4 class="font-body-lg font-bold">MIPA Awards</h4>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 shadow-sm w-72 transform rotate-[-1deg] hover:rotate-0 hover:scale-105 transition-all z-30 -ml-10 md:ml-0 mt-5 md:mt-10">
+<div class="font-metadata text-tertiary mb-2">VISIT</div>
+<h4 class="font-body-lg font-bold">Institutional Visit to BSN</h4>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30 shadow-sm w-72 transform rotate-[2deg] hover:rotate-0 hover:scale-105 transition-all z-20 -ml-10 md:ml-0 mt-15 md:mt-5">
+<div class="font-metadata text-primary mb-2">ORGANIZATION</div>
+<h4 class="font-body-lg font-bold">BPM Kema</h4>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 shadow-sm w-72 transform rotate-[-3deg] hover:rotate-0 hover:scale-105 transition-all z-10 -ml-10 md:ml-0 mt-5 md:mt-0">
+<div class="font-metadata text-secondary mb-2">ORGANIZATION</div>
+<h4 class="font-body-lg font-bold">BEM Kema Unpad</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills & Certifications (New Section) -->
+<section class="py-section-gap px-[5vw] bg-surface-container-low" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+<div class="lg:col-span-1">
+<h2 class="font-section-title text-section-title-mobile md:text-5xl font-bold text-on-background mb-8">Technical Arsenal</h2>
+<p class="font-body-lg text-on-surface-variant mb-12">A structured overview of technical competencies and formal certifications.</p>
+<h3 class="font-body-lg text-xl font-bold mb-6 flex items-center gap-2 text-on-background">
+<span class="material-symbols-outlined text-primary" data-icon="workspace_premium">workspace_premium</span>
+                            Certifications
+                        </h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-primary shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">C</div>
+<div>
+<div class="font-bold text-on-background">Cisco CCNA</div>
+<div class="font-metadata text-on-surface-variant">Routing &amp; Switching</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-error shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-error/10 rounded-full flex items-center justify-center text-error font-bold">H</div>
+<div>
+<div class="font-bold text-on-background">Huawei AI</div>
+<div class="font-metadata text-on-surface-variant">Artificial Intelligence</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/20 shadow-sm">
+<h4 class="font-metadata text-primary tracking-widest mb-6">NETWORK &amp; SECURITY</h4>
+<ul class="space-y-3 font-body-md text-on-surface">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Topology Design</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Routing &amp; NAT</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> LAN Management</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Fortinet / FortiGate</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Cisco Networking</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/20 shadow-sm">
+<h4 class="font-metadata text-secondary tracking-widest mb-6">IT SUPPORT</h4>
+<ul class="space-y-3 font-body-md text-on-surface">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Hardware Inspection</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Windows OS Installation</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> System Configuration</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Technical Troubleshooting</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/20 shadow-sm">
+<h4 class="font-metadata text-tertiary tracking-widest mb-6">SOFTWARE &amp; WEB</h4>
+<ul class="space-y-3 font-body-md text-on-surface">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Software QA Testing</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Functional Validation</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Linux Administration</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Python Basics</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/20 shadow-sm">
+<h4 class="font-metadata text-on-surface-variant tracking-widest mb-6">SOFT SKILLS</h4>
+<ul class="space-y-3 font-body-md text-on-surface">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span> Scrum Coordination</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span> Sprint Planning</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span> Leadership</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span> Project Management</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 9: Contact & Footer -->
+<footer class="min-h-[819px] bg-surface-container-lowest px-[5vw] pt-32 pb-20 flex flex-col justify-between relative z-10" id="contact">
+<div class="max-w-5xl mx-auto w-full text-center mb-20">
+<h2 class="font-hero-display text-hero-display-mobile md:text-[96px] leading-[100%] font-black text-on-background tracking-tighter mb-12">
+                    Let's build reliable<br/>systems together.
+                </h2>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+<a class="px-8 py-4 bg-on-background text-on-primary rounded-full font-body-lg font-semibold hover:bg-surface-variant transition-colors w-full sm:w-auto" href="#">
+                        Download CV
+                    </a>
+<a class="px-8 py-4 bg-primary text-on-primary rounded-full font-body-lg font-semibold hover:bg-primary-container transition-colors w-full sm:w-auto flex items-center justify-center gap-2" href="mailto:geraldc.andreas@gmail.com">
+                        Send Email
+                    </a>
+<a class="px-8 py-4 bg-surface-container-high text-on-background rounded-full font-body-lg font-semibold hover:bg-surface-variant transition-colors w-full sm:w-auto flex items-center justify-center gap-2" href="#">
+                        View LinkedIn
+                        <span class="material-symbols-outlined" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+<div class="w-full border-t border-outline-variant pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-on-surface-variant">© 2024 Gerald Christopher Andreas. Tangerang, Indonesia.</p>
+<div class="flex gap-6 font-metadata text-on-surface uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="mailto:geraldc.andreas@gmail.com">Email</a>
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Simple scroll indicator logic
+        window.addEventListener('scroll', () => {
+            const scrollDot = document.getElementById('scroll-dot');
+            if (scrollDot) {
+                const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+                scrollDot.style.top = `${scrollPercent * 100}%`;
+            }
+        });
+
+        // Time updater
+        function updateTime() {
+            const timeEl = document.getElementById('location-time');
+            if (timeEl) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                timeEl.textContent = `Tangerang, ID ${timeString}`;
+            }
+        }
+        setInterval(updateTime, 60000);
+        updateTime();
+    </script>
+</body></html>
